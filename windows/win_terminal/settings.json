@@ -1,20 +1,26 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": [],
+    "actions": [
+        {
+            "command": {
+                "action": "commandPalette"
+            },
+            "id": "User.commandPalette.D3F0B923"
+        }
+    ],
     "alwaysShowTabs": true,
     "compatibility.enableUnfocusedAcrylic": false,
     "copyFormatting": "none",
     "copyOnSelect": false,
     "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-    "disabledProfileSources": 
-    [
+    "disableAnimations": true,
+    "disabledProfileSources": [
         "Windows.Terminal.VisualStudio",
         "Windows.Terminal.Azure"
     ],
     "initialCols": 90,
-    "keybindings": 
-    [
+    "keybindings": [
         {
             "id": "Terminal.CopyToClipboard",
             "keys": "ctrl+c"
@@ -24,20 +30,19 @@
             "keys": "ctrl+shift+f"
         },
         {
-            "id": null,
-            "keys": "ctrl+shift+p"
-        },
-        {
             "id": "Terminal.DuplicatePaneAuto",
             "keys": "alt+n"
         },
         {
-            "id": "Terminal.ToggleCommandPalette",
-            "keys": "alt+x"
+            "id": null,
+            "keys": "ctrl+shift+p"
+        },
+        {
+            "id": "User.commandPalette.D3F0B923",
+            "keys": "ctrl+k"
         }
     ],
-    "newTabMenu": 
-    [
+    "newTabMenu": [
         {
             "icon": null,
             "profile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
@@ -45,37 +50,21 @@
         },
         {
             "icon": null,
-            "profile": "{32bfc1f3-cbdc-523f-abce-72eaf6551ac6}",
+            "profile": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
             "type": "profile"
-        },
-        {
-            "allowEmpty": false,
-            "entries": 
-            [
-                {
-                    "type": "remainingProfiles"
-                }
-            ],
-            "icon": null,
-            "inline": "never",
-            "name": "Other",
-            "type": "folder"
         }
     ],
-    "profiles": 
-    {
-        "defaults": 
-        {
+    "profiles": {
+        "defaults": {
             "colorScheme": "Campbell Powershell",
-            "font": 
-            {
+            "font": {
                 "face": "Aporetic Serif Mono",
                 "size": 10
             },
-            "scrollbarState": "hidden"
+            "scrollbarState": "hidden",
+            "suppressApplicationTitle": true
         },
-        "list": 
-        [
+        "list": [
             {
                 "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
                 "elevate": true,
@@ -96,9 +85,9 @@
                 "source": "Windows.Terminal.PowershellCore"
             },
             {
-                "guid": "{32bfc1f3-cbdc-523f-abce-72eaf6551ac6}",
+                "guid": "{7aa2e67f-7a65-5a43-8bad-6708974b8d3e}",
                 "hidden": false,
-                "name": "Ubuntu",
+                "name": "podman-machine-default",
                 "source": "Microsoft.WSL"
             }
         ]
@@ -106,7 +95,7 @@
     "schemes": [],
     "showTabsFullscreen": false,
     "showTabsInTitlebar": true,
-    "showTerminalTitleInTitlebar": false,
+    "showTerminalTitleInTitlebar": true,
     "tabSwitcherMode": "mru",
     "tabWidthMode": "compact",
     "theme": "system",
