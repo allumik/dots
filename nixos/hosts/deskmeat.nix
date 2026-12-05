@@ -209,6 +209,11 @@ in
 
   ## Program Settings and Services
   programs = {
+    # Drives CHA_FAN3 (front lower intake, feeds the GPU) from the GPU junction
+    # temperature, which the BIOS cannot see. Curve is set in the CoolerControl
+    # app (stored in /etc/coolercontrol, not here); see hosts/deskmeat-tuning.md.
+    # Every other fan stays on its BIOS curve.
+    coolercontrol.enable = true;
     niri.enable = true;
     mtr.enable = true;
     virt-manager.enable = true;

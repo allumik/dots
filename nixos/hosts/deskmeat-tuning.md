@@ -13,17 +13,33 @@ ASRock UEFI, Advanced > H/W Monitor (FAN-Tastic Tuning). Each header:
 Fan Control Mode = Customize, temperature source = CPU. Fan Step Up/Down a
 few seconds so short spikes do not rev the fans.
 
-| Header | Fan | 40 C | 55 C | 70 C | 80 C |
+| Header | Fan | 40 C | 60 C | 72 C | 85 C |
 |---|---|---|---|---|---|
-| CHA_FAN3/WP (bottom edge, rearmost) | bottom 120 mm Noctua G2, feeds the GPU | 50% | 55% | 70% | 100% |
-| CHA_FAN2/WP (bottom edge) | front 140 + 120 mm intakes | 35% | 40% | 60% | 90% |
-| CPU_FAN1 (and CPU_FAN2 if used) | CPU cooler | 30% | 35% | 60% | 100% |
-| CHA_FAN1/WP (top left, by the I/O) | rear exhaust | 30% | 35% | 50% | 80% |
+| CHA_FAN3/WP (bottom edge, rearmost) | front lower 120 mm Noctua NF-A12x25 G2, feeds the GPU | 30% | 35% | 65% | 100% |
+| CHA_FAN2/WP (bottom edge) | front upper 140 mm Noctua | 20% | 25% | 50% | 80% |
+| CPU_FAN1 + CPU_FAN2/WP | CPU cooler, 2x NF-A12x25 | 20% | 25% | 60% | 100% |
+| CHA_FAN1/WP (top left, by the I/O) | rear 120 mm NF-A12x25 exhaust | 20% | 25% | 50% | 80% |
+
+Noctua PWM fans keep their minimum speed below 20% duty, so the low floors
+cannot stall them. Idle with these curves: 350-560 rpm. The CHA_FAN headers
+follow the motherboard sensor (SYSTIN), not the CPU, so the case fans stay
+near their floor even under full load; the results below were measured
+that way.
 
 Intakes stay ahead of the exhaust (positive pressure, filtered). The BIOS
-cannot see GPU temperature, hence the high floor on the bottom fan. If the
-GPU ever heats the case too much, CoolerControl can drive CHA_FAN3 from the
-GPU junction temperature instead (`programs.coolercontrol.enable`).
+cannot see GPU temperature, hence the higher floor on the front lower fan.
+
+CoolerControl (`programs.coolercontrol.enable` in hosts/deskmeat.nix) takes
+CHA_FAN3 over from the BIOS while its service runs. Its curve lives in the app
+(/etc/coolercontrol), so re-enter it after a reinstall:
+profile "GPU intake", type Graph, source = higher of GPU junction and CPU Tctl
+(a Mix profile with Max), applied to nct6798 fan1 (CHA_FAN3):
+
+| Temperature | <=60 C | 70 C | 80 C | 90 C |
+|---|---|---|---|---|
+| CHA_FAN3 duty | 30% | 40% | 60% | 85% |
+
+When the service is not running, the BIOS curve above applies again.
 
 Linux reads the fans via `nct6775` (NCT6798D, in `boot.kernelModules`):
 `sensors` or /sys/class/hwmon/*/name = nct6798. fan1 behaves like the bottom
@@ -76,10 +92,13 @@ From TFTCentral's review:
 | Run | CPU Tctl | GPU junction | GPU power | GPU fan |
 |---|---|---|---|---|
 | CPU stress, old (louder) fan defaults | 65 C | - | - | - |
-| CPU stress, BIOS curves above | 71 C | - | - | - |
+| CPU stress, first BIOS curves | 71 C | - | - | - |
 | FurMark, stock GPU | 58 C | 90 C | 316 W | 3063 rpm |
 | CPU + FurMark, stock GPU | 79 C (peak 80) | 89 C (peak 91) | 298 W | 3148 rpm |
 | FurMark, 280 W / -70 mV | 53 C | 86 C | 279 W | 2420 rpm |
+| CPU stress, quiet curves (2026-12-05 evening) | 74 C | - | - | - |
+| FurMark, 285 W / -50 mV, quiet curves | 60 C | 88 C | 285 W | 2686 rpm |
+| CPU + FurMark, 285 W / -50 mV, quiet curves | 82 C | 88 C | 287 W | 2795 rpm |
 
 CPU throttles at 90 C, the GPU junction around 110 C. The undervolt run had
 no amdgpu errors or resets in the kernel log. FurMark segfaults on exit in
