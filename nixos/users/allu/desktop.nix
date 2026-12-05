@@ -55,7 +55,7 @@
 	        # dont forget to rotate everything
           clock = {
 	          rotate = 270;
-            format = "| {:%H:%M}";
+            format = "| {:%d/%m %H:%M}";
 	          tooltip-format = "<tt>{calendar}</tt>";
             calendar = {
               mode = "month";
@@ -265,7 +265,7 @@
         }
         {
           timeout = 1800; # 30 min: suspend
-          command = "${config.home.homeDirectory}/.local/bin/idle-action 'systemctl suspend'";
+          command = "${config.home.homeDirectory}/.local/bin/idle-action 'keep-awake || systemctl suspend'";
         }
       ];
     };
@@ -481,6 +481,19 @@
           export PATH="$HOME/.local/bin:/run/current-system/sw/bin:/run/wrappers/bin:$PATH"
           [ -e "$HOME/.cache/awake-mode" ] && exit 0
           exec bash -c "$1"
+        '';
+      };
+
+      ".local/bin/keep-awake" = {
+        executable = true;
+        text = ''
+          #!/usr/bin/env bash
+          # Exit 0 (veto the idle suspend) while a text login is open (SSH or
+          # another VT) or a detached tmux session is left running jobs.
+          for s in $(loginctl list-sessions --no-legend | awk '$6 == "user" {print $1}'); do
+            [[ $(loginctl show-session "$s" -p Type --value) == tty ]] && exit 0
+          done
+          tmux list-sessions -F '#{session_attached}' 2>/dev/null | grep -qx 0
         '';
       };
 

@@ -1,0 +1,90 @@
+# deskmeat: thermal, fan and display tuning
+
+Settings that live outside the Nix config (BIOS, LACT, monitor OSD) and get
+lost on a CMOS reset, a board or GPU swap, or a LACT config wipe. Measured
+2026-12-05. Re-check with `hosts/deskmeat-thermal-test.sh` after changes.
+
+Hardware: Ryzen 9 5950X on ASRock X570M Pro4 (BIOS P5.81), ASUS RX 9070 XT
+(Navi 48), Fractal Define 7 Mini, AOC Q27G3XMN on DisplayPort.
+
+## BIOS: fans
+
+ASRock UEFI, Advanced > H/W Monitor (FAN-Tastic Tuning). Each header:
+Fan Control Mode = Customize, temperature source = CPU. Fan Step Up/Down a
+few seconds so short spikes do not rev the fans.
+
+| Header | Fan | 40 C | 55 C | 70 C | 80 C |
+|---|---|---|---|---|---|
+| CHA_FAN3/WP (bottom edge, rearmost) | bottom 120 mm Noctua G2, feeds the GPU | 50% | 55% | 70% | 100% |
+| CHA_FAN2/WP (bottom edge) | front 140 + 120 mm intakes | 35% | 40% | 60% | 90% |
+| CPU_FAN1 (and CPU_FAN2 if used) | CPU cooler | 30% | 35% | 60% | 100% |
+| CHA_FAN1/WP (top left, by the I/O) | rear exhaust | 30% | 35% | 50% | 80% |
+
+Intakes stay ahead of the exhaust (positive pressure, filtered). The BIOS
+cannot see GPU temperature, hence the high floor on the bottom fan. If the
+GPU ever heats the case too much, CoolerControl can drive CHA_FAN3 from the
+GPU junction temperature instead (`programs.coolercontrol.enable`).
+
+Linux reads the fans via `nct6775` (NCT6798D, in `boot.kernelModules`):
+`sensors` or /sys/class/hwmon/*/name = nct6798. fan1 behaves like the bottom
+Noctua (about 54% duty); fan2/fan3 follow the CPU; fan4/fan5 the board sensor.
+This mapping is inferred from duty and temperature source, not tested by
+stopping fans one by one.
+
+## BIOS: PCIe and boot
+
+| Setting | Value |
+|---|---|
+| CSM | Disabled |
+| Above 4G Decoding | Enabled |
+| Re-Size BAR Support | Enabled |
+| PCIe slot speed | Auto (runs Gen4 x16, the X570 maximum) |
+| Wake on LAN | PCIE Devices Power On / Deep Sleep disabled |
+| ASPM | default (Linux sets `pcie_aspm=off`) |
+
+Check from Linux: ReBAR is on when the GPU's BAR0 is the full VRAM (16 GB)
+instead of 256 MB:
+`awk '{printf "%.0f MB\n",(strtonum($2)-strtonum($1)+1)/1048576}' /sys/bus/pci/devices/0000:0c:00.0/resource | head -1`
+
+## GPU: LACT
+
+| Setting | Value |
+|---|---|
+| Power cap | 285 W (stock about 316 W; 280 W measured below) |
+| Voltage offset | -50 mV (-100 crashed; -70 passed FurMark but was borderline) |
+| Zero RPM | on |
+| Fan control | stock (PMFW) |
+
+These are declared in `services.lact.settings` in hosts/deskmeat.nix, so a
+rebuild restores them. LACT keys settings by PCI address (here 0c:00.0); after
+a board swap or slot move, update the key there (`lspci | grep VGA`).
+
+## Monitor: AOC Q27G3XMN (SDR desktop)
+
+From TFTCentral's review:
+- Picture mode sRGB (clamped gamut, about dE 1.9 on retail firmware; gamma
+  and colour temperature are locked in this mode).
+- Brightness for about 120 cd/m2 in normal room light; the panel spans about
+  81 to 657 cd/m2, so this is near the low end of the slider. Adjust by eye.
+- Local dimming off for desktop work (affects accuracy); Strong is the best
+  mode for films and games.
+- Overdrive Medium, at 180 Hz and with VRR.
+- HDR off for SDR desktop use.
+
+## Results (10 min per phase, steady state = last minute)
+
+| Run | CPU Tctl | GPU junction | GPU power | GPU fan |
+|---|---|---|---|---|
+| CPU stress, old (louder) fan defaults | 65 C | - | - | - |
+| CPU stress, BIOS curves above | 71 C | - | - | - |
+| FurMark, stock GPU | 58 C | 90 C | 316 W | 3063 rpm |
+| CPU + FurMark, stock GPU | 79 C (peak 80) | 89 C (peak 91) | 298 W | 3148 rpm |
+| FurMark, 280 W / -70 mV | 53 C | 86 C | 279 W | 2420 rpm |
+
+CPU throttles at 90 C, the GPU junction around 110 C. The undervolt run had
+no amdgpu errors or resets in the kernel log. FurMark segfaults on exit in
+every run, stock settings included; that is a FurMark bug, not the GPU.
+
+Rerun: `hosts/deskmeat-thermal-test.sh` from a terminal in the niri session
+(about 40 min, FurMark takes the screen; needs nct6775 loaded). Log goes to
+~/thermal-<date>.log.

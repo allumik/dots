@@ -7,6 +7,11 @@
 { config, lib, pkgs, ... }:
 
 {
+  # The home router's DHCP hands out the search domain ts.net, and its DNS
+  # answers <name>.ts.net with an OpenDNS block page; nix then resolved
+  # github.com.ts.net and failed every fetch with a certificate error.
+  networking.resolvconf.extraConfig = "domain_blacklist='ts.net'";
+
   environment = {
     # GTK apps with a native file chooser (Firefox family, GTK3/4 apps) go
     # through the portal, so they get the same KDE dialog as everything else.
@@ -21,7 +26,7 @@
       # gparted's launcher runs `xhost +SI:localuser:root` so the pkexec'd root
       # process may open the (Xwayland) display; without xhost it dies with
       # "Authorization required, but no authorization protocol specified".
-      xorg.xhost
+      xhost
       # Other GUI
       transmission_4-qt keepassxc gimp3-with-plugins
       eduvpn-client openvpn libreoffice-qt thunderbird
@@ -82,7 +87,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
     udisks2.enable = true; # removable-media mount backend Dolphin drives via solid
     # gvfs: kept for the libmtp udev rules it installs (phones over USB, which

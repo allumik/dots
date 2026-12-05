@@ -92,7 +92,7 @@ in
 
   # Kernel modules and initrd
   boot.kernelPackages = pkgs.linuxPackages_zen; # zen's current bzImage output is broken upstream; normal might be more stable for network anyway
-  boot.kernelModules = [ "amdgpu" "kvm-amd" "drivetemp" ]; # drivetemp: SATA drive temps in hwmon, readable without root
+  boot.kernelModules = [ "amdgpu" "kvm-amd" "drivetemp" "nct6775" ]; # drivetemp: SATA drive temps; nct6775: board fans (NCT6798D)
   # X570M Pro4: ahci/sd_mod for the SATA drives (Ultra 3D, Exos), usb_storage for
   # a rescue stick. Compare against `nixos-generate-config --show-hardware-config`.
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
@@ -239,7 +239,27 @@ in
 
     fstrim.enable = true; # To trim SSD blocks
     flatpak.enable = true;
-    lact.enable = true; # Manage your GPU from 25.11 onward
+    # GPU tuning, see hosts/deskmeat-tuning.md. Declared here because LACT keys
+    # settings by PCI address and silently fell back to defaults after the board
+    # swap. With settings set, /etc/lact/config.yaml is read-only: tune in the
+    # GUI only for testing, then copy the values here.
+    lact = {
+      enable = true;
+      settings = {
+        version = 7;
+        daemon = { log_level = "info"; admin_group = "wheel"; disable_clocks_cleanup = false; };
+        apply_settings_timer = 5;
+        gpus."1002:7550-1043:061A-0000:0c:00.0" = { # ASUS RX 9070 XT
+          fan_control_enabled = false;
+          pmfw_options.zero_rpm = true;
+          power_cap = 285.0; # stock ~316 W
+          performance_level = "auto";
+          voltage_offset = -50; # -100 crashed, -70 was borderline
+        };
+        current_profile = null;
+        auto_switch_profiles = false;
+      };
+    };
     tailscale = {
       enable = true;
       # extraUpFlags = [ "--ssh" ];

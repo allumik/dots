@@ -15,9 +15,10 @@ output "eDP-1" {
   scale 1.25
 }
 
-// deskmeat: Dell S2421HSX, 1920x1080. Preferred mode is 60 Hz, panel does 75.
-output "DP-1" {
-  mode "1920x1080@74.973"
+// deskmeat: AOC Q27G3XMN, 2560x1440. Preferred mode is 170 Hz, panel does 180.
+// Matched by model, not port, so moving the cable to another DP port changes nothing.
+output "PNP(AOC) Q27G3XMN 1APS3JA000047" {
+  mode "2560x1440@180.002"
 }
 
 // Use client side decorations or not - might be useful for dragging
