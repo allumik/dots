@@ -43,10 +43,11 @@
         mainBar = {
           ipc = true;
           position = "right";
-	        mode = "dock";
-	        layer = "top";
-	        # mode = "hide";
-	        # start-hidden = false;
+	  # No "mode" here: the overlay preset forces passthrough (clicks fall through).
+	  exclusive = true;
+	  passthrough = false;
+	  layer = "top";
+	  # start-hidden = false;
 
           modules-left = [ "custom/fuzzel" "group/drawer" ];
           modules-center = [];

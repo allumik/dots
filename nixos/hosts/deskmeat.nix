@@ -240,6 +240,9 @@ in
       enable = true;
       capSysAdmin = true;
       openFirewall = true;
+      # Only KMS capture: probing the portal backend pops a "Share Screen"
+      # dialog at every login.
+      settings.capture = "kms";
     };
 
     fstrim.enable = true; # To trim SSD blocks
