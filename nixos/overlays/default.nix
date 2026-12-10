@@ -32,6 +32,14 @@
     doCheck = !prev.stdenv.hostPlatform.isi686;
   };
 
+  # transmission 4.1.4 relied on Qt pulling in <QFile> transitively; newer Qt
+  # in nixos-26.11 (2026-12-08) does not, so DetailsDialog.cc fails to compile.
+  transmission_4-qt = prev.transmission_4-qt.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      sed -i '1i #include <QFile>' qt/DetailsDialog.cc
+    '';
+  });
+
   # nixpkgs' python-unrar has pname "python-unrar" but ships a PyPI dist
   # named "unrar" - pythonMetadataCheckPhase can't find "python-unrar" and
   # fails. Pulled in transitively by gamma-launcher. That check is gated by
