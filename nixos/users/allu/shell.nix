@@ -34,63 +34,25 @@ let
       nix flake update --flake "$target_dir" && sudo nixos-rebuild switch --flake "$target_dir"
     }
 
-    # claude, sandboxed via nix-bwrap: exposes cwd, Claude Code state,
-    # git identity, host tools and network. Rest of $HOME stays hidden.
-    # NB: loop var is `p`, not `path` -- in zsh `path` is tied to $PATH,
-    # so looping over it would wipe PATH and lose nix-bwrap.
-    claudy() {
-      # No args: resume this directory's latest session, if it has one.
-      # claude keys sessions by cwd with non-alphanumerics mapped to `-`.
-      [ $# -eq 0 ] && [ -n "$(find "$HOME/.claude/projects/''${PWD//[^a-zA-Z0-9]/-}" -maxdepth 1 -name '*.jsonl' -print -quit 2>/dev/null)" ] && set -- --continue
-      # --proc/--dev: nix-bwrap mounts neither; claude's bun runtime needs
-      # /proc/self/exe to self-extract and /dev/null for stdio, else SIGABRT.
-      # store+etc+current-system: nix-bwrap binds only claude's own closure,
-      # so without these the sandbox has no host tools (git, rg, coreutils)
-      # and every ~/.config symlink into the store dangles.
-      # /bin + /usr/bin: both hold nothing but symlinks into the store, and
-      # without them hooks die on posix_spawn '/bin/sh' and every
-      # `#!/usr/bin/env` shebang fails.
-      # --setenv PATH: nix-bwrap forces PATH=/no-such-path (it binds only
-      # the command's own closure), so anything claude shells out to - node
-      # in plugin hooks, git, rg - is not found without this.
-      local binds=(
-        --proc /proc --dev /dev --tmpfs /tmp
-        --ro-bind /nix/store /nix/store
-        --ro-bind /etc /etc
-        --ro-bind /run/current-system /run/current-system
-        --ro-bind /bin /bin --ro-bind /usr/bin /usr/bin
-        --setenv PATH "/run/current-system/sw/bin:$HOME/.local/bin"
-        --bind "$PWD" "$PWD"
-      ) p
-      # GPU: /dev/dri is Vulkan/GL, /dev/kfd is ROCm compute. ROCm finds the
-      # card through /sys (kfd topology, pci), and the userspace drivers
-      # (OpenCL/Vulkan ICDs) live in /run/opengl-driver. nix-bwrap's own -gpu
-      # is no use: our --dev /dev lands after it and hides its /dev/dri, and
-      # it binds no /dev/kfd. These must stay after --dev /dev.
-      for p in /dev/dri /dev/kfd; do
-        [ -e "$p" ] && binds+=(--dev-bind "$p" "$p")
-      done
-      for p in /sys /run/opengl-driver; do
-        [ -e "$p" ] && binds+=(--ro-bind "$p" "$p")
-      done
-      # Same problem as PATH. nix-bwrap forces TERM=dumb, which is what
-      # kills claude's full-screen rendering, and blanks the locale vars,
-      # which mangles its box-drawing characters. LOCALE_ARCHIVE is how
-      # glibc finds locale data at all on NixOS.
-      [ -n "$TERM" ] && binds+=(--setenv TERM "$TERM")
-      [ -n "$COLORTERM" ] && binds+=(--setenv COLORTERM "$COLORTERM")
-      [ -n "$TERMINFO_DIRS" ] && binds+=(--setenv TERMINFO_DIRS "$TERMINFO_DIRS")
-      [ -n "$LANG" ] && binds+=(--setenv LANG "$LANG")
-      [ -n "$LOCALE_ARCHIVE" ] && binds+=(--setenv LOCALE_ARCHIVE "$LOCALE_ARCHIVE")
-      # ~/.config is NOT bound wholesale: it holds browser profiles and
-      # other secrets. List the dirs the agent actually needs.
-      for p in "$HOME/.claude" "$HOME/.claude.json" "$HOME/.gitconfig" "$HOME/.local/share" \
-               "$HOME/.config/git" "$HOME/.config/zsh" "$HOME/.config/nvim" \
-               "$HOME/.config/tmux" "$HOME/.config/lf" \
-               /mnt /media; do # data drives, read-write for copies
-        [ -e "$p" ] && binds+=(--bind "$p" "$p")
-      done
-      nix-bwrap -net -bwrap-options "''${binds[*]}" -- claude "$@"
+    # agy launcher: default to high effort, and with no args resume this
+    # directory's latest conversation if one exists in agy's SQLite index.
+    aggy() {
+      local db="$HOME/.gemini/antigravity-cli/conversation_summaries.db"
+      local extra=(--effort high)
+      if [ $# -eq 0 ] && [ -f "$db" ] && python3 -c '
+import json, sqlite3, sys
+uri = "file://" + sys.argv[2]
+con = sqlite3.connect("file:" + sys.argv[1] + "?mode=ro", uri=True)
+hit = any(
+    uri in json.loads(r)
+    for (r,) in con.execute("SELECT workspace_uris FROM conversation_summaries")
+    if r and r.startswith("[")
+)
+sys.exit(0 if hit else 1)
+' "$db" "$PWD" 2>/dev/null; then
+        extra+=(--continue)
+      fi
+      agy "''${extra[@]}" "$@"
     }
   '';
 

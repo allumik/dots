@@ -26,11 +26,6 @@
     };
   };
 
-  # Claude Code global settings (TUI/statusline prefs, ponytail plugin).
-  # Nix-managed means read-only: /config and other in-app writes to this file
-  # will fail. Edit ./confs/claude-settings.json and rebuild instead.
-  home.file.".claude/settings.json".source = ./confs/claude-settings.json;
-
   # SSH client config is hand-rolled at ~/.ssh/config (NOT managed here), so
   # internal hostnames/usernames/topology stay out of this public repo.
   # It holds the `abacus` alias: plikgr0003 reached by ProxyJump through the

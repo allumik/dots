@@ -3,12 +3,6 @@
 { inputs ? { } }: final: prev:
 
 {
-  # Upstream still refers to pkgs.tcllib/pkgs.tclx, which nixpkgs renamed to
-  # pkgs.tclPackages.{tcllib,tclx} in 2025-10-27; shim them back in for the build.
-  nix-bubblewrap = import "${inputs.nix-bubblewrap}/default.nix" {
-    pkgs = final // { inherit (final.tclPackages) tcllib tclx; };
-  };
-
   # Chicago95's index.theme has no Inherits= line, so every icon name it lacks
   # (VS Code and most third-party apps) renders blank instead of falling back.
   # Append a fallback chain; papirus-icon-theme is installed alongside it.
@@ -19,13 +13,29 @@
     '';
   });
 
-  # nixos-unstable trails Claude Code releases by days, and new models need a
-  # new CLI ("Update to 2.1.280+ to use Opus 5.5"). The nixpkgs package takes
-  # its version and checksums from a manifest, so feed it the latest one:
-  #   curl -fsSL https://downloads.claude.ai/claude-code-releases/$(curl -fsSL https://downloads.claude.ai/claude-code-releases/latest)/manifest.zst.json -o overlays/claude-code-manifest.json
-  claude-code = prev.claude-code.override {
-    manifest = final.lib.importJSON ./claude-code-manifest.json;
-  };
+  # nixpkgs trails antigravity-cli releases and packages the dynamically linked
+  # glibc build patched with autoPatchelfHook. Its /nix/store PT_INTERP breaks
+  # agy's internal sbox (`sbox: exec /proc/self/exe: no such file or directory`).
+  # Use Google's static musl build from the official manifest instead. Update:
+  #   curl -fsSL "https://storage.googleapis.com/antigravity-public/antigravity-cli/$(curl -fsSL https://storage.googleapis.com/antigravity-public/antigravity-cli/latest)/manifest.json" -o overlays/antigravity-cli-manifest.json
+  antigravity-cli =
+    let
+      manifest = final.lib.importJSON ./antigravity-cli-manifest.json;
+      platformKey = {
+        x86_64-linux = "linux-x64-musl";
+        aarch64-linux = "linux-arm-musl";
+        aarch64-darwin = "darwin-arm";
+      }.${prev.stdenv.hostPlatform.system};
+      entry = manifest.platforms.${platformKey};
+    in
+    prev.antigravity-cli.overrideAttrs (old: {
+      version = manifest.version;
+      src = final.fetchurl {
+        inherit (entry) url sha512;
+      };
+      # Static musl binary needs no autoPatchelfHook; patching would re-break sbox.
+      nativeBuildInputs = final.lib.optionals (!prev.stdenv.hostPlatform.isLinux) (old.nativeBuildInputs or [ ]);
+    });
 
   # https://github.com/NixOS/nixpkgs/issues/513245
   openldap = prev.openldap.overrideAttrs {

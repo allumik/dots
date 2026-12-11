@@ -68,26 +68,6 @@
         "type": "github"
       }
     },
-    "claude-desktop": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796277492,
-        "narHash": "sha256-IWgefl/exW0JzcZakXp0KTU0HhGEkgavrsPzBu4PHLc=",
-        "owner": "nmcbride",
-        "repo": "claude-desktop-nix",
-        "rev": "6bc97d24f65e6aa7cdfe21e0028167a5c7ff5f84",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nmcbride",
-        "repo": "claude-desktop-nix",
-        "type": "github"
-      }
-    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -138,24 +118,6 @@
       "original": {
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "type": "github"
-      }
-    },
-    "flake-utils": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1794427683,
-        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "cd489559845d81f673a12885576016c65cbe9363",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
         "type": "github"
       }
     },
@@ -212,27 +174,6 @@
         "owner": "nix-community",
         "ref": "release-26.11",
         "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "nix-bubblewrap": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1783849337,
-        "narHash": "sha256-FwLCX6PrFebQt3KqnmGJKMJnGnMvpSXKYq8CUztZSr0=",
-        "owner": "fgaz",
-        "repo": "nix-bubblewrap",
-        "rev": "7869dab4cdc299018cc3be8bba96614784ccbb6a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "fgaz",
-        "repo": "nix-bubblewrap",
         "type": "github"
       }
     },
@@ -300,9 +241,7 @@
     },
     "root": {
       "inputs": {
-        "claude-desktop": "claude-desktop",
         "home-manager": "home-manager",
-        "nix-bubblewrap": "nix-bubblewrap",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "stylix": "stylix"
@@ -321,7 +260,7 @@
           "nixpkgs"
         ],
         "nur": "nur",
-        "systems": "systems_2",
+        "systems": "systems",
         "tinted-kitty": "tinted-kitty",
         "tinted-schemes": "tinted-schemes",
         "tinted-tmux": "tinted-tmux",
@@ -342,21 +281,6 @@
       }
     },
     "systems": {
-      "locked": {
-        "lastModified": 1791244623,
-        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_2": {
       "locked": {
         "lastModified": 1774449309,
         "narHash": "sha256-brhZ8DmuGtzkCYHJg4HEd602amKm89Y9ytsFZ5uWD1w=",
