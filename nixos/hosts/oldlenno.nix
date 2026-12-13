@@ -27,11 +27,8 @@ let
     # GUI Apps
     veracrypt gparted qdigidoc
 
-    # desktop stuff - same set as deskmeat: the shared niri/home config
-    # spawns swaybg/chameleos/waycorner and binds brightnessctl/playerctl/
-    # hyprpicker/wdisplays/fontpreview, so they must exist here too
-    nirius chameleos waycorner udiskie xwayland-satellite swaybg wdisplays hyprpicker fontpreview
-    playerctl brightnessctl
+    # desktop stuff - same set as deskmeat for the shared niri/noctalia home config
+    nirius udiskie xwayland-satellite wdisplays hyprpicker fontpreview
 
     # Containers
     fuse3 fuse-overlayfs quickemu podman-tui podman-compose
@@ -139,6 +136,8 @@ in
   ## Program Settings and Services
   programs = {
     niri.enable = true;
+    # recommendedServices pulls power-profiles-daemon, which conflicts with services.tlp.
+    noctalia.enable = true;
     mtr.enable = true;
     virt-manager.enable = true;
     kdeconnect.enable = true;
@@ -205,6 +204,7 @@ in
       };
     };
     gnome.gnome-keyring.enable = true; # secret service
+    upower.enable = true; # battery/power status for noctalia
   };
 
   systemd = {

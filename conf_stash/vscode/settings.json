@@ -12,8 +12,8 @@
   "editor.renderWhitespace": "trailing",
   "editor.suggest.localityBonus": true,
   "editor.suggestSelection": "first",
+  "editor.formatOnSave": true,
   "breadcrumbs.enabled": false,
-
   "files.autoGuessEncoding": true,
   "files.simpleDialog.enable": true,
   "files.watcherExclude": {
@@ -28,11 +28,9 @@
   "search.exclude": {
     "**/*.html": true
   },
-
   "window.autoDetectColorScheme": true,
   "workbench.preferredLightColorTheme": "modus-operandi-t",
   "workbench.preferredDarkColorTheme": "modus-vivendi-t",
-  "workbench.activityBar.location": "hidden",
   "workbench.editor.empty.hint": "hidden",
   "workbench.editor.limit.enabled": true,
   "workbench.editor.limit.perEditorGroup": true,
@@ -43,22 +41,22 @@
   "workbench.panel.showLabels": false,
   "workbench.browser.showInTitleBar": false,
   "workbench.layoutControl.enabled": false,
-  "workbench.startupEditor": "none",
-  "window.commandCenter": false,
   "window.density.editorTabHeight": "compact",
   "window.dialogStyle": "custom",
-  "window.openFoldersInNewWindow": "off",
-
+  "workbench.startupEditor": "newUntitledFile",
   "terminal.integrated.defaultLocation": "editor",
   "terminal.integrated.fontFamily": "'Aporetic Serif Mono', 'Iosevka Term', 'monospace'",
   "terminal.integrated.cursorBlinking": true,
   "terminal.integrated.fontSize": 13,
   "terminal.integrated.inheritEnv": false,
-
   "extensions.experimental.affinity": {
-    "asvetliakov.vscode-neovim": 1
+    "vscodevim.vim": 1
   },
-
+  "extensions.supportUntrustedWorkspaces": {
+    "vscodevim.vim": {
+      "supported": true
+    }
+  },
   "dataWrangler.outputRenderer.pagination.defaultSize": 50,
   "interactiveWindow.executeWithShiftEnter": true,
   "jupyter.askForKernelRestart": false,
@@ -71,18 +69,18 @@
   "r.plot.defaults.fullWindowMode": true,
   "r.plot.defaults.plotPreviewLayout": "scroll",
   "r.rmarkdown.knit.defaults.knitWorkingDirectory": "workspace root",
-  "r.rterm.option": [ "--no-save" ],
+  "r.rterm.option": [
+    "--no-save"
+  ],
   "r.session.levelOfObjectDetail": "Detailed",
   "r.sessionWatcher": true,
   "r.workspaceViewer.showObjectSize": true,
-
   "dev.containers.dockerPath": "podman",
   "dev.containers.dockerSocketPath": "/var/run/podman.sock",
   "git.autofetch": true,
   "git.confirmSync": false,
   "git.ignoreMissingGitWarning": true,
   "git.openRepositoryInParentFolders": "never",
-
   "chat.editing.confirmEditRequestRetry": false,
   "extensions.ignoreRecommendations": true,
   "remote.autoForwardPortsSource": "hybrid",
@@ -93,6 +91,183 @@
     "editor.fontSize",
     "remote.SSH.configFile"
   ],
-  "workbench.statusBar.visible": false,
-  "claudeCode.preferredLocation": "panel",
+  "vim.camelCaseMotion.enable": true,
+  "vim.easymotion": true,
+  "vim.gdefault": true,
+  "vim.leader": "<space>",
+  "vim.showMarksInGutter": true,
+  "vim.sneak": true,
+  "vim.sneakReplacesF": false,
+  "vim.sneakUseIgnorecaseAndSmartcase": true,
+  "vim.useSystemClipboard": true,
+  "vim.useCtrlKeys": true,
+  "vim.normalModeKeyBindingsNonRecursive": [
+    // fix for the awful undo
+    {
+      "before": [
+        "u"
+      ],
+      "commands": [
+        "undo"
+      ]
+    },
+    {
+      "before": [
+        "<C-r>"
+      ],
+      "commands": [
+        "redo"
+      ]
+    },
+    // map window navigation in normal mode
+    {
+      "before": [
+        "<space>",
+        "<space>"
+      ],
+      "commands": [
+        "workbench.action.showAllEditors"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "w",
+        "v"
+      ],
+      "commands": [
+        "workbench.action.splitEditor"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "w",
+        "s"
+      ],
+      "commands": [
+        "workbench.action.splitEditorOrthogonal"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "w",
+        "b"
+      ],
+      "commands": [
+        "workbench.action.toggleSidebarVisibility"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "w",
+        "q"
+      ],
+      "commands": [
+        "workbench.action.closeActiveEditor"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "w",
+        "="
+      ],
+      "commands": [
+        "workbench.action.evenEditorWidths"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "o",
+        "t"
+      ],
+      "commands": [
+        "workbench.action.terminal.new"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "f",
+        "f"
+      ],
+      "commands": [
+        "file-browser.open"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "f",
+        "d"
+      ],
+      "commands": [
+        "workbench.view.explorer"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "s",
+        "d"
+      ],
+      "commands": [
+        "search.action.openNewEditor"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "s",
+        "s"
+      ],
+      "commands": [
+        "fuzzySearch.activeTextEditor"
+      ]
+    },
+    {
+      "before": [
+        "<space>",
+        "i",
+        "s"
+      ],
+      "commands": [
+        "editor.action.insertSnippet"
+      ]
+    },
+  ],
+  "vim.visualModeKeyBindingsNonRecursive": [
+    {
+      "before": [
+        "<space>",
+        "s",
+        "s"
+      ],
+      "commands": [
+        "fuzzySearch.activeTextEditorWithCurrentSelection"
+      ]
+    },
+  ],
+  "vim.foldfix": true,
+  "vim.hlsearch": true,
+  "vim.highlightedyank.enable": true,
+  "vim.visualstar": true,
+  "vim.replaceWithRegister": true,
+  "vim.surround": true,
+  "claudeCode.preferredLocation": "editor",
+  "workbench.editor.editorActionsLocation": "hidden",
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  "chat.commandCenter.enabled": false,
+  "update.showReleaseNotes": false,
+  "chat.viewSessions.orientation": "stacked",
+  "chat.disableAIFeatures": true,
+  "foam.experimental": true,
+  "markdown.updateLinksOnFileMove.enabled": "always",
+  "window.density.layout": "compact",
+  "workbench.activityBar.compact": true,
+  "workbench.activityBar.location": "top"
 }

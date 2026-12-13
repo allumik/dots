@@ -4,9 +4,17 @@
 # (deskmeat, oldlenno) alongside base.nix; headless hosts (wsl-nix) import
 # base.nix only. Theming for this layer is hosts/stylix.nix, kept separate
 # since it is toggled/tweaked independently.
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
+let
+  luciole = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
+  # Binary cache for Luciole (avoids local C++23 + glycin/gdk-pixbuf rebuilds).
+  nix.settings = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  };
   # The home router's DHCP hands out the search domain ts.net, and its DNS
   # answers <name>.ts.net with an OpenDNS block page; nix then resolved
   # github.com.ts.net and failed every fetch with a certificate error.
@@ -28,6 +36,7 @@
       # "Authorization required, but no authorization protocol specified".
       xhost
       # Other GUI
+      luciole
       transmission_4-qt keepassxc gimp3-with-plugins
       eduvpn-client openvpn libreoffice-qt thunderbird
       vscode.fhs
@@ -52,16 +61,15 @@
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
+      luciole
       xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
       kdePackages.xdg-desktop-portal-kde
     ];
-    # XDG_CURRENT_DESKTOP=niri, so niri-portals.conf (written by the niri
-    # module: gnome;gtk default, gnome for ScreenCast/RemoteDesktop) is what
-    # applies, never config.common. Only the file dialog is overridden: the
-    # KDE portal gives Dolphin's dialog, matching Qt apps under platformTheme
-    # kde. mkForce because the module pins FileChooser to gtk itself.
-    config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "kde" ];
+    # XDG_CURRENT_DESKTOP=niri, so niri-portals.conf applies. Override
+    # FileChooser to use Luciole first (with KDE fallback); mkForce because the
+    # niri module pins FileChooser to gtk itself.
+    config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" "kde" ];
   };
 
   # Setuid pkexec wrapper in /run/wrappers/bin. polkitd itself already runs

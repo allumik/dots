@@ -24,6 +24,9 @@
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Noctalia Wayland file manager (cachix branch tracks prebuilt binaries; omit nixpkgs.follows to keep cache hits)
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
   outputs = { self, nixpkgs, home-manager, stylix, ... }@inputs:
