@@ -1,0 +1,89 @@
+# Only overrides over Noctalia 5.6 defaults; Settings UI layers on top in ~/.local/state/noctalia/settings.toml.
+
+[theme]
+mode = "light"
+source = "custom"
+custom_palette = "Deskmeat"
+
+[theme.templates]
+# Stylix owns GTK, foot, and editor theming.
+enable_builtin_templates = false
+enable_community_templates = false
+
+[wallpaper]
+# niri draws solid #2c5150 via layout.background-color; enable here if switching to image wallpapers.
+enabled = false
+fill_color = "#2c5150"
+
+[bar.default]
+position = "right"
+thickness = 30
+scale = 1.1
+font_scale = 1.05
+margin_ends = 0
+padding = 4
+widget_spacing = 6
+border_width = 2.0
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+shadow = false
+compositor_blur = false
+start = [ "launcher", "workspaces" ]
+center = [ "taskbar" ]
+end = [ "tray", "caffeine", "volume", "battery", "notifications", "control-center", "session", "clock" ]
+
+[widget.clock]
+type = "clock"
+format = "{:%m}\n{:%d}\n{:%H}\n{:%M}"
+font_scale = 0.9
+
+[widget.volume]
+type = "volume"
+font_scale = 0.7
+
+[location]
+address = "Odense, Denmark"
+
+[nightlight]
+enabled = true
+temperature_night = 5200
+
+[notification]
+border_width = 2.0
+
+[osd]
+border_width = 2.0
+
+[idle]
+behavior_order = [ "screen-off", "lock-and-suspend" ]
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 600.0
+
+[idle.behavior.lock-and-suspend]
+enabled = true
+action = "command"
+command = "sh -c '\"$HOME/.local/bin/keep-awake\" || noctalia msg session lock-and-suspend'"
+timeout = 1800.0
+
+[shell]
+corner_radius_scale = 0.0
+polkit_agent = true
+setup_wizard_enabled = false
+niri_overview_type_to_launch_enabled = true
+niri_overview_close_on_launch_enabled = true
+
+[shell.panel]
+border_width = 2.0
+shadow = false
+launcher_position = "top_right"
+control_center_placement = "floating"
+control_center_position = "bottom_right"
+session_placement = "floating"
+session_position = "bottom_right"
+clipboard_position = "bottom_right"

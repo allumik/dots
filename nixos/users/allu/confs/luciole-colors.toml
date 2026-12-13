@@ -1,0 +1,35 @@
+# Classic light grey/white Win9x palette matching Dolphin (Qt Windows style + humanoid-light accent).
+[colors]
+primary = "#0082c9"
+on_primary = "#ffffff"
+primary_container = "#cde4f2"
+on_primary_container = "#003959"
+
+secondary = "#364c40"
+on_secondary = "#ffffff"
+secondary_container = "#dfe6e1"
+on_secondary_container = "#223028"
+
+tertiary = "#2c5150"
+on_tertiary = "#ffffff"
+tertiary_container = "#d7e6e5"
+on_tertiary_container = "#1a3332"
+
+error = "#c60c30"
+on_error = "#ffffff"
+error_container = "#f9d6dc"
+on_error_container = "#690014"
+
+surface = "#f8f8f2"
+surface_container_low = "#ecece6"
+surface_container = "#e0e0da"
+surface_container_high = "#d4d4ce"
+surface_container_highest = "#c8c8c2"
+on_surface = "#1e1e1e"
+on_surface_variant = "#4a4a46"
+
+outline_variant = "#80807b"
+hover = "#d4e5f0"
+on_hover = "#1e1e1e"
+shadow = "#000000"
+scrim = "#000000"
