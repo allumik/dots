@@ -42,6 +42,7 @@ in
     ];
     pathsToLink = [
       "/share/applications"
+      "/share/wayland-sessions"
       "/share/xdg-desktop-portal"
     ];
   };
@@ -85,6 +86,50 @@ in
   hardware.bluetooth.enable = true;
 
   services = {
+    displayManager.noctalia-greeter = {
+      enable = true;
+      passwordlessSyncUsers = [ "allu" ];
+      cursorTheme = {
+        package = pkgs.bibata-cursors;
+        name = "Bibata-Modern-Ice";
+      };
+      settings = {
+        appearance = {
+          scheme = "Synced";
+          theme_mode = "light";
+          corner_radius_scale = 0.0;
+          wallpaper = {
+            path = "color:#2c5150";
+            fill_color = "#2c5150";
+            blur = 0.0;
+            tint = 0.0;
+          };
+          palette = {
+            primary = "#e78a4e";
+            on_primary = "#1e1e1e";
+            secondary = "#3d3d3d";
+            on_secondary = "#f8f8f2";
+            tertiary = "#2c5150";
+            on_tertiary = "#e8f0ea";
+            error = "#c60c30";
+            on_error = "#f8f8f2";
+            surface = "#e8f0ea";
+            on_surface = "#364c40";
+            surface_variant = "#f2f6f3";
+            on_surface_variant = "#4f6659";
+            outline = "#364c40";
+            shadow = "#000000";
+            hover = "#d8d8d8";
+            on_hover = "#1e1e1e";
+          };
+        };
+        cursor.size = 16;
+        keyboard = {
+          layout = "ee";
+          variant = "us";
+        };
+      };
+    };
     blueman.enable = true;
     # Keyboard layout only. Xorg never runs under niri, but graphical-desktop
     # still writes 00-keyboard.conf from these, which is where niri reads it.

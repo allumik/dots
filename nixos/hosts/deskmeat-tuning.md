@@ -2,7 +2,7 @@
 
 Settings that live outside the Nix config (BIOS, LACT, monitor OSD) and get
 lost on a CMOS reset, a board or GPU swap, or a LACT config wipe. Measured
-2026-12-05. Re-check with `hosts/deskmeat-thermal-test.sh` after changes.
+2026-12-05.
 
 Hardware: Ryzen 9 5950X on ASRock X570M Pro4 (BIOS P5.81), ASUS RX 9070 XT
 (Navi 48), Fractal Define 7 Mini, AOC Q27G3XMN on DisplayPort.
@@ -103,7 +103,3 @@ From TFTCentral's review:
 CPU throttles at 90 C, the GPU junction around 110 C. The undervolt run had
 no amdgpu errors or resets in the kernel log. FurMark segfaults on exit in
 every run, stock settings included; that is a FurMark bug, not the GPU.
-
-Rerun: `hosts/deskmeat-thermal-test.sh` from a terminal in the niri session
-(about 40 min, FurMark takes the screen; needs nct6775 loaded). Log goes to
-~/thermal-<date>.log.

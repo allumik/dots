@@ -193,16 +193,6 @@ in
       IdleAction=ignore
       HandleLidSwitch=ignore
     '';
-    # login manager
-    greetd = {
-      enable = true;
-      settings = {
-        default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${config.programs.niri.package}/bin/niri-session";
-          user = "greeter";
-        };
-      };
-    };
     gnome.gnome-keyring.enable = true; # secret service
     upower.enable = true; # battery/power status for noctalia
   };

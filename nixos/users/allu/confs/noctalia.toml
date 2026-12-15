@@ -79,6 +79,9 @@ setup_wizard_enabled = false
 niri_overview_type_to_launch_enabled = true
 niri_overview_close_on_launch_enabled = true
 
+[shell.greeter_sync]
+auto_sync = true
+
 [shell.launcher]
 default_view = "pinned"
 

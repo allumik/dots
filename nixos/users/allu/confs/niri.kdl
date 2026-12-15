@@ -51,8 +51,8 @@ layout {
   focus-ring { off; }
   border {
     width 4
-    // humanoid-light accent blue vs muted gray (same pair mako uses)
-    active-color "#0082c9"
+    // gruvbox pastel orange vs muted gray
+    active-color "#e78a4e"
     inactive-color "#c0c0bd"
   }
 

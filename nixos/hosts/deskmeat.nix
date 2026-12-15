@@ -263,16 +263,6 @@ in
       enable = true; # smard card reader support
       plugins = [ pkgs.ccid ];
     };
-    # login manager
-    greetd = {
-      enable = true;
-      settings = {
-        default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${config.programs.niri.package}/bin/niri-session";
-          user = "greeter";
-        };
-      };
-    };
     gnome.gnome-keyring.enable = true; # secret service
 
     # Always-on RNNoise denoiser wrapping just the C270 webcam mic. 
