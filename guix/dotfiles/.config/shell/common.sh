@@ -20,43 +20,6 @@ update-guix() {
       system reconfigure -L "$dir/modules" "$dir/deskmeat.scm"
 }
 
-# claude in a bubblewrap sandbox: cwd, Claude Code state, git identity, host
-# tools and network are visible; the rest of $HOME is not.
-# NB: loop var is `p`, not `path` -- in zsh `path` is tied to $PATH.
-claudy() {
-  # No args: resume this directory's latest session, if it has one.
-  # claude keys sessions by cwd with non-alphanumerics mapped to `-`.
-  [ $# -eq 0 ] && [ -n "$(find "$HOME/.claude/projects/${PWD//[^a-zA-Z0-9]/-}" -maxdepth 1 -name '*.jsonl' -print -quit 2>/dev/null)" ] && set -- --continue
-  # /gnu/store plus the profile symlink chains (/run/current-system,
-  # /var/guix/profiles behind ~/.guix-home) give the sandbox the same PATH
-  # as outside; bwrap passes the environment through unchanged.
-  # /bin/sh and /usr/bin/env: hooks posix_spawn the former, shebangs use the latter.
-  local binds=(
-    --unshare-all --share-net --die-with-parent
-    --proc /proc --dev /dev --tmpfs /tmp
-    --ro-bind /gnu/store /gnu/store
-    --ro-bind /etc /etc
-    --ro-bind /run/current-system /run/current-system
-    --ro-bind /var/guix/profiles /var/guix/profiles
-    --ro-bind /bin /bin --ro-bind /usr/bin /usr/bin
-    --bind "$PWD" "$PWD"
-  ) p
-  # GPU: /dev/dri is Vulkan/GL, /dev/kfd is ROCm compute, found through /sys.
-  # These must stay after --dev /dev.
-  for p in /dev/dri /dev/kfd; do
-    [ -e "$p" ] && binds+=(--dev-bind "$p" "$p")
-  done
-  [ -e /sys ] && binds+=(--ro-bind /sys /sys)
-  # ~/.config is NOT bound wholesale: it holds browser profiles and
-  # other secrets. List the dirs the agent actually needs.
-  for p in "$HOME/.guix-home" "$HOME/.claude" "$HOME/.claude.json" "$HOME/.gitconfig" \
-           "$HOME/.local/share" "$HOME/.config/git" "$HOME/.config/nvim" \
-           "$HOME/.config/tmux" "$HOME/.config/lf" "$HOME/.config/shell"; do
-    [ -e "$p" ] && binds+=(--bind "$p" "$p")
-  done
-  bwrap "${binds[@]}" -- claude "$@"
-}
-
 # tmux position: window/windows|session/sessions, e.g. 1/3|1/2.
 # window: active window's ordinal among this session's windows.
 # session: $TMUX's third comma-field is our session-id number;

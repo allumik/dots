@@ -127,7 +127,6 @@ window-rule {
 }
 window-rule {
   match app-id="^dev\\.noctalia\\.luciole$"
-  match app-id="^org.kde.dolphin$"
   open-on-workspace "2"
   // two thirds of the global default-column-width (0.45) in each dimension
   default-column-width { proportion 0.3; }

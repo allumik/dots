@@ -49,7 +49,6 @@ let
     vmtouch # `vmtouch -t <file>`: read a file once so it lands in RAM and the bcache
     llama-cpp-vulkan # GPU OCR server for marker (`uv tool install marker-pdf`, `--mode balanced|vllm`)
     antigravity-cli # `agy`, Google's terminal agent (1.5.30 static musl via overlay)
-    claude-code # temporary, while burning leftover tokens
 
     # AMD ROCm thingies - use docker containers for more up to date support
     rocmPackages.amdsmi rocmPackages.rocm-core rocmPackages.rocm-device-libs nvtopPackages.amd

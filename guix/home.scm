@@ -66,9 +66,7 @@
               ("waycorner/config.toml"
                ,(local-file "../nixos/users/allu/confs/waycorner.toml"))))
    (service home-files-service-type
-            `((".claude/settings.json"
-               ,(local-file "../nixos/users/allu/confs/claude-settings.json"))
-              (".local/share/emoji-picker/emojis.txt"
+            `((".local/share/emoji-picker/emojis.txt"
                ,(local-file "../nixos/users/allu/confs/emojis.txt"))
               ;; Chime played by the niri volume keys at a fixed path.
               (".local/share/sounds/volume-change.oga"

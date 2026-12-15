@@ -123,13 +123,9 @@
       imv # lightweight Wayland-native photo viewer
       zathura # lightweight vim-keys PDF viewer (bundles mupdf backend)
       chafa file # used by lf-previewer to render image previews
-      kdePackages.dolphin # fallback GUI file manager (Luciole is primary via Mod+F and FileChooser portal)
-      kdePackages.ark # archive handling; registers Dolphin's extract/compress menu
-      kdePackages.kio-extras # kio backends: mtp:/ (phones), network shares, trash
-      kdePackages.kdegraphics-thumbnailers kdePackages.ffmpegthumbs # thumbnails
       kdePackages.plasma-integration # KDE Qt platform theme; makes kdeglobals authoritative
       papirus-icon-theme # fallback target for Chicago95's Inherits= chain
-      p7zip # 7z format backend for ark
+      p7zip
     ];
 
     pointerCursor = {

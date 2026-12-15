@@ -21,8 +21,8 @@ thickness = 30
 scale = 1.1
 font_scale = 1.05
 margin_ends = 0
-padding = 4
-widget_spacing = 6
+padding = 10
+widget_spacing = 10
 border_width = 2.0
 radius = 0
 radius_top_left = 0
@@ -38,7 +38,7 @@ end = [ "tray", "caffeine", "volume", "battery", "notifications", "control-cente
 
 [widget.clock]
 type = "clock"
-format = "{:%m}\n{:%d}\n{:%H}\n{:%M}"
+format = "{:%m}\n{:%d}\n-\n{:%H}\n{:%M}"
 font_scale = 0.9
 
 [widget.volume]
@@ -63,6 +63,7 @@ behavior_order = [ "screen-off", "lock-and-suspend" ]
 
 [idle.behavior.screen-off]
 enabled = true
+action = "screen_off"
 timeout = 600.0
 
 [idle.behavior.lock-and-suspend]
@@ -77,6 +78,9 @@ polkit_agent = true
 setup_wizard_enabled = false
 niri_overview_type_to_launch_enabled = true
 niri_overview_close_on_launch_enabled = true
+
+[shell.launcher]
+default_view = "pinned"
 
 [shell.panel]
 border_width = 2.0

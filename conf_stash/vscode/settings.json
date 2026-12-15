@@ -258,7 +258,6 @@
   "vim.visualstar": true,
   "vim.replaceWithRegister": true,
   "vim.surround": true,
-  "claudeCode.preferredLocation": "editor",
   "workbench.editor.editorActionsLocation": "hidden",
   "chat.titleBar.openInAgentsWindow.enabled": false,
   "chat.commandCenter.enabled": false,

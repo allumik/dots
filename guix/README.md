@@ -10,8 +10,7 @@ guix/
   channels-lock.scm   pinned commits (guix describe -f channels)
   deskmeat.scm        operating-system: boot, disks, users, services, packages
   home.scm            Guix Home for allu and jane; deskmeat.scm loads it
-  modules/allu/       personal channel (-L guix/modules): claude-code,
-                      tailscale, chicago95
+  modules/allu/       personal channel (-L guix/modules): tailscale, chicago95
   niri.kdl            Guix-only tail appended to the shared niri config
   nftables.conf       firewall
   dotfiles/           native configs, mirrors $HOME (waybar, fuzzel, foot,
@@ -20,8 +19,7 @@ guix/
 ```
 
 Shared with NixOS and placed unchanged from `nixos/users/allu/confs/`:
-`init.lua`, `lfrc`, `niri.kdl`, `waycorner.toml`, `claude-settings.json`,
-`emojis.txt`.
+`init.lua`, `lfrc`, `niri.kdl`, `waycorner.toml`, `emojis.txt`.
 
 ## Commands
 
@@ -61,7 +59,7 @@ The `update-guix` shell function does pull + re-pin + reconfigure in one go.
   ```sh
   flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
   flatpak install --user flathub com.brave.Browser com.discordapp.Discord net.lutris.Lutris \
-    com.visualstudio.code ee.ria.qdigidoc4 dev.lizardbyte.app.Sunshine
+    ee.ria.qdigidoc4 dev.lizardbyte.app.Sunshine
   ```
 - `cargo install waycorner nirius chameleos` (niri helpers, not in Guix;
   `~/.cargo/bin` is on PATH). Needs a `rust` + `gcc-toolchain` shell:
@@ -91,12 +89,11 @@ The `update-guix` shell function does pull + re-pin + reconfigure in one go.
   extract/gitfast/gh/tmux plugins and zsh-nix-shell are gone.
 - tmux plugins sensible/yank/open: sensible's settings inlined, yank is a
   copy-mode binding to `wl-copy`, open dropped.
-- `claudy` uses plain `bwrap` instead of nix-bwrap.
 - Sunshine: flatpak. Its docs say the flatpak has no KMS capture, only XDG
   portal capture on Wayland; niri supports that portal through
   xdg-desktop-portal-gnome. Firewall ports stay open.
 - Not packaged anywhere, dropped: veracrypt, omnissa-horizon-client,
-  claude-desktop (O8), scarlett2, quickemu, podman-tui, nvtop, fontpreview
+  scarlett2, quickemu, podman-tui, nvtop, fontpreview
   (and its "Font Viewer" menu entry), xan, retry, gdrive3, tre (`tree`
   instead), Vista/vt323/fixedsys/merriweather/powerline fonts, r-dotenv.
 - transmission is the GTK build, thunderbird is icedove, wakeonlan is

@@ -152,7 +152,7 @@
 
   (packages
    (append
-    (list claude-code tailscale)
+    (list tailscale)
     (specifications->packages
      '(;; core tools (hosts/base.nix)
        "neovim" "tree" "fzf" "fd" "lf" "ripgrep" "wget" "lz4" "zip" "unzip"

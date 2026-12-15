@@ -1,66 +1,12 @@
 ;; Personal channel: what Guix and nonguix do not ship (D8). Prebuilt
 ;; upstream binaries only; loaded with -L guix/modules (see README.md).
 (define-module (allu packages)
-  #:use-module (gnu packages bash)
-  #:use-module (gnu packages rust-apps)
   #:use-module (guix base16)
   #:use-module (guix build-system copy)
   #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module ((guix licenses) #:prefix license:)
-  #:use-module (guix packages)
-  #:use-module (nonguix build-system binary)
-  #:use-module ((nonguix licenses) #:prefix nonfree:))
-
-(define-public claude-code
-  (package
-    (name "claude-code")
-    ;; Bump: version from .../claude-code-releases/latest, sha256 from the
-    ;; linux-x64 "checksum" in .../<version>/manifest.json.
-    (version "2.1.301")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://downloads.claude.ai/claude-code-releases/"
-                           version "/linux-x64/claude"))
-       (sha256
-        (base16-string->bytevector
-         "bc1aad9982c7b59c7d889ff92595d61cf46e0a6eae074cb551d932a989bcd222"))))
-    (build-system binary-build-system)
-    (arguments
-     (list
-      ;; Stripping drops the Bun payload; the binary then runs plain bun.
-      #:strip-binaries? #f
-      #:patchelf-plan ''(("claude" ("libc")))
-      #:install-plan ''(("claude" "bin/"))
-      #:phases
-      #~(modify-phases %standard-phases
-          (add-after 'unpack 'make-executable
-            (lambda _ (chmod "claude" #o755)))
-          (add-after 'install 'wrap
-            (lambda _
-              ;; The self-updater and the bundled ripgrep would both fetch
-              ;; or unpack binaries that expect /lib64/ld-linux.
-              (wrap-program (string-append #$output "/bin/claude")
-                '("DISABLE_AUTOUPDATER" = ("1"))
-                '("DISABLE_INSTALLATION_CHECKS" = ("1"))
-                '("USE_BUILTIN_RIPGREP" = ("0"))
-                `("PATH" prefix
-                  (,(string-append #$(this-package-input "ripgrep") "/bin"))))))
-          ;; A broken Bun binary exits 0 and prints bun's version instead.
-          (add-after 'wrap 'smoke-test
-            (lambda _
-              (setenv "HOME" "/tmp")
-              (invoke "sh" "-c"
-                      (string-append #$output "/bin/claude --version | grep -F "
-                                     #$version)))))))
-    (inputs (list bash-minimal ripgrep))
-    (supported-systems '("x86_64-linux"))
-    (home-page "https://code.claude.com")
-    (synopsis "Anthropic's agentic coding CLI")
-    (description "Claude Code, installed from the official prebuilt native
-binary.")
-    (license (nonfree:nonfree "https://code.claude.com/docs/en/legal-and-compliance"))))
+  #:use-module (guix packages))
 
 (define-public tailscale
   (package

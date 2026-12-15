@@ -39,7 +39,6 @@ in
       luciole
       transmission_4-qt keepassxc gimp3-with-plugins
       eduvpn-client openvpn libreoffice-qt thunderbird
-      vscode.fhs
     ];
     pathsToLink = [
       "/share/applications"
@@ -58,18 +57,21 @@ in
     merriweather merriweather-sans
   ];
 
+  xdg.mime.defaultApplications = {
+    "inode/directory" = "dev.noctalia.luciole.desktop";
+  };
+
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
       luciole
       xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
-      kdePackages.xdg-desktop-portal-kde
     ];
     # XDG_CURRENT_DESKTOP=niri, so niri-portals.conf applies. Override
-    # FileChooser to use Luciole first (with KDE fallback); mkForce because the
+    # FileChooser to use Luciole first (with GTK fallback); mkForce because the
     # niri module pins FileChooser to gtk itself.
-    config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" "kde" ];
+    config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" "gtk" ];
   };
 
   # Setuid pkexec wrapper in /run/wrappers/bin. polkitd itself already runs
