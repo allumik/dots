@@ -19,7 +19,7 @@ fill_color = "#2c5150"
 position = "right"
 thickness = 30
 scale = 1.1
-font_scale = 1.05
+font_scale = 0.74
 margin_ends = 0
 padding = 10
 widget_spacing = 10
@@ -39,11 +39,11 @@ end = [ "tray", "caffeine", "volume", "battery", "notifications", "control-cente
 [widget.clock]
 type = "clock"
 format = "{:%m}\n{:%d}\n-\n{:%H}\n{:%M}"
-font_scale = 0.9
+font_scale = 1.28
 
-[widget.volume]
-type = "volume"
-font_scale = 0.7
+[widget.workspaces]
+type = "workspaces"
+font_scale = 1.42
 
 [location]
 address = "Odense, Denmark"
@@ -64,7 +64,7 @@ behavior_order = [ "screen-off", "lock-and-suspend" ]
 [idle.behavior.screen-off]
 enabled = true
 action = "screen_off"
-timeout = 600.0
+timeout = 180.0
 
 [idle.behavior.lock-and-suspend]
 enabled = true
